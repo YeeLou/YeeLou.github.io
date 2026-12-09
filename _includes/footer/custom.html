@@ -1,3 +1,40 @@
 <!-- start custom footer snippets -->
 <a href="/sitemap/">Sitemap</a>
+
+<script>
+  (function () {
+    var link = document.getElementById('email-copy-link');
+    if (!link) return;
+    link.addEventListener('click', function (e) {
+      e.preventDefault();
+      var email = link.getAttribute('data-email') || '';
+      var label = link.querySelector('.email-label');
+      var original = label ? label.textContent : '';
+      function done(ok) {
+        if (!label) return;
+        label.textContent = ok ? 'Copied!' : 'Copy failed';
+        setTimeout(function () { label.textContent = original; }, 2000);
+      }
+      function fallback() {
+        var ta = document.createElement('textarea');
+        ta.value = email;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          done(document.execCommand('copy'));
+        } catch (err) {
+          done(false);
+        }
+        document.body.removeChild(ta);
+      }
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(email).then(function () { done(true); }, fallback);
+      } else {
+        fallback();
+      }
+    });
+  })();
+</script>
 <!-- end custom footer snippets -->
