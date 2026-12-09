@@ -65,8 +65,8 @@ $body-color                 : #fff;
 $background-color           : #fff;
 $code-background-color      : #fafafa;
 $code-background-color-dark : $light-gray;
-$text-color                 : $dark-gray;
-$border-color               : $lighter-gray;
+$text-color                 : #24292f;
+$border-color               : #eaeef2;
 
 $primary-color              : #7a8288;
 $success-color              : #62c462;
@@ -102,11 +102,11 @@ $xing-color                 : #006567;
 
 
 /* links */
-$link-color                 : $info-color;
-$link-color-hover           : mix(#000, $link-color, 25%);
-$link-color-visited         : mix(#fff, $link-color, 25%);
-$masthead-link-color        : $primary-color;
-$masthead-link-color-hover  : mix(#000, $primary-color, 25%);
+$link-color                 : #1f6feb;
+$link-color-hover           : #1654b8;
+$link-color-visited         : #1f6feb;
+$masthead-link-color        : #4b5563;
+$masthead-link-color-hover  : #111827;
 
 
 /*

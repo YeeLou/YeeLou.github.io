@@ -7,72 +7,80 @@
 {% endif %}
 
 {% if post.id %}
-  {% assign title = post.title | markdownify | remove: "<p>" | remove: "</p>" %}
+  {% assign title = post.title | markdownify | remove: "<p>" | remove: "</p>" | strip %}
 {% else %}
-  {% assign title = post.title %}
+  {% assign title = post.title | strip %}
 {% endif %}
 
 <div class="{{ include.type | default: "list" }}__item">
   <article class="archive__item" itemscope itemtype="http://schema.org/CreativeWork">
     {% if teaser %}
       <div class="archive__item-teaser">
-        <img src=
-          {% if teaser contains "://" %}
-            "{{ teaser }}"
-          {% else %}
-            "{{ teaser | prepend: "/images/" | prepend: base_path }}"
-          {% endif %}
-          alt="Teaser Image">
+        {% if post.collection == 'publications' and post.projecturl %}
+          <a href="{{ post.projecturl }}" target="_blank" rel="noopener">
+            <img src="{% if teaser contains '://' %}{{ teaser }}{% else %}{{ teaser | prepend: '/images/' | prepend: base_path }}{% endif %}" alt="{{ title }} Teaser">
+          </a>
+        {% elsif post.collection == 'publications' and post.paperurl %}
+          <a href="{{ post.paperurl }}" target="_blank" rel="noopener">
+            <img src="{% if teaser contains '://' %}{{ teaser }}{% else %}{{ teaser | prepend: '/images/' | prepend: base_path }}{% endif %}" alt="{{ title }} Teaser">
+          </a>
+        {% else %}
+          <img src="{% if teaser contains '://' %}{{ teaser }}{% else %}{{ teaser | prepend: '/images/' | prepend: base_path }}{% endif %}" alt="{{ title }} Teaser">
+        {% endif %}
       </div>
     {% endif %}
 
-    <h2 class="archive__item-title" itemprop="headline">
-      {% if post.collection == 'publications' and post.projecturl %}
-        <a href="{{ post.projecturl }}" target="_blank" rel="noopener">{{ title }}</a>
-      {% elsif post.collection == 'publications' and post.paperurl %}
-        <a href="{{ post.paperurl }}" target="_blank" rel="noopener">{{ title }}</a>
-      {% elsif post.link %}
-        <a href="{{ post.link }}">{{ title }}</a> <a href="{{ base_path }}{{ post.url }}" rel="permalink"><i class="fa fa-link" aria-hidden="true" title="permalink"></i><span class="sr-only">Permalink</span></a>
-      {% else %}
-        <a href="{{ base_path }}{{ post.url }}" rel="permalink">{{ title }}</a>
+    <div class="archive__item-body">
+      <h2 class="archive__item-title" itemprop="headline">
+        {% if post.collection == 'publications' and post.projecturl %}
+          <a href="{{ post.projecturl }}" target="_blank" rel="noopener">{{ title }}</a>
+        {% elsif post.collection == 'publications' and post.paperurl %}
+          <a href="{{ post.paperurl }}" target="_blank" rel="noopener">{{ title }}</a>
+        {% elsif post.link %}
+          <a href="{{ post.link }}">{{ title }}</a> <a href="{{ base_path }}{{ post.url }}" rel="permalink"><i class="fa fa-link" aria-hidden="true" title="permalink"></i><span class="sr-only">Permalink</span></a>
+        {% else %}
+          <a href="{{ base_path }}{{ post.url }}" rel="permalink">{{ title }}</a>
+        {% endif %}
+      </h2>
+
+      {% if post.author %}
+        <p class="page__author">{{ post.author | markdownify | remove: "<p>" | remove: "</p>" | strip }}</p>
       {% endif %}
-    </h2>
 
-    {% if post.author %}
-    <p class="page__author"><strong> </strong> {{ post.author  | markdownify }}</p>
-    {% endif %}
+      {% if post.read_time %}
+        <p class="page__meta"><i class="fa fa-clock-o" aria-hidden="true"></i> {% include read-time.html %}</p>
+      {% endif %}
 
-    {% if post.read_time %}
-      <p class="page__meta"><i class="fa fa-clock-o" aria-hidden="true"></i> {% include read-time.html %}</p>
-    {% endif %}
+      {% if post.collection == 'teaching' %}
+        <p class="paper__venue">{{ post.type }}, <span class="venue">{{ post.venue }}</span> <span class="paper__year">{{ post.date | default: "1900-01-01" | date: "%Y" }}</span></p>
+      {% elsif post.collection == 'publications' %}
+        <p class="paper__venue"><span class="venue">{{ post.venue }}</span> <span class="paper__year">{{ post.date | default: "1900-01-01" | date: "%Y" }}</span></p>
+      {% elsif post.date %}
+        <p class="page__date"><strong><i class="fa fa-fw fa-calendar" aria-hidden="true"></i> {{ site.data.ui-text[site.locale].date_label | default: "Published:" }}</strong> <time datetime="{{ post.date | default: "1900-01-01" | date_to_xmlschema }}">{{ post.date | default: "1900-01-01" | date: "%B %d, %Y" }}</time></p>
+      {% endif %}
 
-    {% if post.collection == 'teaching' %}
-      <p> {{ post.type }}, <i class="venue">{{ post.venue }}</i>, {{ post.date | default: "1900-01-01" | date: "%Y" }} </p>
-    {% elsif post.collection == 'publications' %}
-      <p>  <i class="venue">{{ post.venue }}</i>, {{ post.date | default: "1900-01-01" | date: "%Y" }} </p>
-    {% elsif post.date %}
-      <p class="page__date"><strong><i class="fa fa-fw fa-calendar" aria-hidden="true"></i> {{ site.data.ui-text[site.locale].date_label | default: "Published:" }}</strong> <time datetime="{{ post.date | default: "1900-01-01" | date_to_xmlschema }}">{{ post.date | default: "1900-01-01" | date: "%B %d, %Y" }}</time></p>
-    {% endif %}
+      {% if post.excerpt and post.excerpt != "" and site.read_more != 'enabled' %}
+        <p class="archive__item-excerpt paper__links" itemprop="description">{{ post.excerpt | markdownify | remove: "<p>" | remove: "</p>" | strip }}</p>
+      {% elsif post.excerpt and post.excerpt != "" and site.read_more == 'enabled' %}
+        <p class="archive__item-excerpt paper__links" itemprop="description">{{ post.excerpt | markdownify | remove: "<p>" | remove: "</p>" | strip }} <strong><a href="{{ base_path }}{{ post.url }}" rel="permalink">Read more</a></strong></p>
+      {% endif %}
 
-    {% if post.excerpt and site.read_more != 'enabled' %}
-    <p class="archive__item-excerpt" itemprop="description">{{ post.excerpt | markdownify }}</p>
-    {% elsif post.excerpt and site.read_more == 'enabled' %}
-    <p class="archive__item-excerpt" itemprop="description"><p>{{ post.excerpt | markdownify | remove: '<p>' | remove: '</p>' }}<strong><a href="{{ base_path }}{{ post.url }}" rel="permalink"> Read more</a></strong></p></p>
-    {% endif %}
-    
-    {% if post.citation and post.paperurl and post.slidesurl %}
-      <p>Recommended citation: {{ post.citation }}<br /><a href="{{ post.paperurl }}" class="paper-url">Paper</a> | <a href="{{ post.slidesurl }}">Slides</a></p>
-    {% elsif post.citation and post.paperurl %}
-      <p>Recommended citation: {{ post.citation }}<br /><a href="{{ post.paperurl }}" class="paper-url">Paper</a></p>
-    {% elsif post.citation and post.slidesurl %}
-      <p>Recommended citation: {{ post.citation }}<br /><a href="{{ post.slidesurl }}">Slides</a></p>
-    {% elsif post.citation %}
-      <p>Recommended citation: {{ post.citation }}</p>
-    {% elsif post.paperurl %}
-      <p><a href="{{ post.paperurl }}" class="paper-url">Paper</a></p>
-    {% elsif post.slidesurl %}
-      <p>Download <a href="{{ post.slidesurl }}">Slides</a></p>
-    {% endif %}
+      {% if post.citation and post.paperurl and post.slidesurl %}
+        <p class="paper__links">Recommended citation: {{ post.citation }}<br /><a href="{{ post.paperurl }}" class="paper-url" target="_blank" rel="noopener">Paper</a> / <a href="{{ post.slidesurl }}" target="_blank" rel="noopener">Slides</a></p>
+      {% elsif post.citation and post.paperurl %}
+        <p class="paper__links">Recommended citation: {{ post.citation }}<br /><a href="{{ post.paperurl }}" class="paper-url" target="_blank" rel="noopener">Paper</a></p>
+      {% elsif post.citation and post.slidesurl %}
+        <p class="paper__links">Recommended citation: {{ post.citation }}<br /><a href="{{ post.slidesurl }}" target="_blank" rel="noopener">Slides</a></p>
+      {% elsif post.citation %}
+        <p class="paper__links">Recommended citation: {{ post.citation }}</p>
+      {% elsif post.paperurl %}
+        {% unless post.excerpt contains post.paperurl %}
+          <p class="paper__links"><a href="{{ post.paperurl }}" class="paper-url" target="_blank" rel="noopener">Paper</a></p>
+        {% endunless %}
+      {% elsif post.slidesurl %}
+        <p class="paper__links"><a href="{{ post.slidesurl }}" target="_blank" rel="noopener">Download Slides</a></p>
+      {% endif %}
+    </div>
 
   </article>
 </div>

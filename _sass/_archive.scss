@@ -15,14 +15,12 @@
   }
 
   a {
-    text-decoration: underline;
+    color: $link-color;
+    text-decoration: none;
 
     &:hover {
+      color: $link-color-hover;
       text-decoration: underline;
-
-      img {
-        box-shadow: 0 0 10px rgba(#000, 0.25);
-      }
     }
   }
 }
@@ -48,102 +46,102 @@
   }
 }
 
-/* remove border*/
-.page__content {
+/* Publication & paper list items */
+.page__content,
+.archive {
 
   .archive__item-title {
-    margin-top: 0.3em;
-    margin-bottom: 0.1em;
+    margin: 0 0 0.35em;
+    padding-bottom: 0;
     border-bottom: none;
-    line-height: 1.2; /* 调整标题的行高 */
-  }
+    font-size: 1.03em;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: -0.005em;
 
-  .page__author {
-    margin-top: 0.1em; /* 调整与上一个元素之间的间距 */
-    margin-bottom: 0.1em; /* 调整与下一个元素之间的间距 */
-    line-height: 1; /* 调整标题的行高 */
-  }
-
-  .paper-url {
-    margin-top: 0.1em; /* 调整与上一个元素之间的间距 */
-    margin-bottom: 0.1em; /* 调整与下一个元素之间的间距 */
-    
     a {
-      color: $link-color; /* 设置链接颜色 */
-      text-decoration: underline; /* 设置链接下划线 */
-      
+      color: #111827;
+      text-decoration: none;
+      transition: color 0.15s ease;
+
       &:hover {
-        color: darken($link-color, 10%); /* 设置链接悬停颜色 */
-        text-decoration: none; /* 移除悬停时的下划线 */
+        color: $link-color;
+        text-decoration: none;
       }
     }
   }
 
-  .venue {
-    margin-top: 0.1em; /* 调整与上一个元素之间的间距 */
-    margin-bottom: 0.1em; /* 调整与下一个元素之间的间距 */
-    font-style: italic; /* 设置字体样式为斜体 */
-  }
+  .page__author {
+    margin: 0 0 0.35em;
+    font-size: 0.875em;
+    line-height: 1.55;
+    color: #57606a;
 
-  .page__date {
-    margin-top: 0.1em; /* 调整与上一个元素之间的间距 */
-    margin-bottom: 0.1em; /* 调整与下一个元素之间的间距 */
-  }
-}
-
-
-.archive__item-excerpt {
-  margin-top: 0.1em;
-  font-size: $type-size-6;
-
-  & + p {
-    text-indent: 0;
-  }
-}
-
-
-.archive__item {
-  .archive__item-teaser {
-    float: left; /* 使图片浮动到左侧 */
-    width: 240px; /* 调整图片宽度 */
-    height: 160px; /* 调整图片高度 */
-    margin-right: 1em; /* 调整图片与文字之间的间距 */
-    overflow: hidden; /* 确保图片不会超出容器 */
-    
-    img {
-      width: 100%;
-      height: 100%; /* 确保图片填满容器 */
-      object-fit: cover; /* 保持图片的比例并裁剪 */
+    strong {
+      color: #1f2937;
+      font-weight: 600;
     }
   }
 
-  .archive__item-text {
-    overflow: hidden; /* 清除浮动 */
-    margin-top: 0.1em; /* 调整与上一个元素之间的间距 */
-    margin-bottom: 0.1em; /* 调整与下一个元素之间的间距 */
-    min-height: 10px; /* 设置文字模块的最小高度与图片高度一致 */
-    display: flex;
-    flex-direction: column;
-    justify-content: center; /* 垂直居中对齐文字内容 */
+  .paper__venue {
+    margin: 0 0 0.35em;
+    font-size: 0.85em;
+    line-height: 1.4;
+    color: #4b5563;
+  }
+
+  .venue {
+    display: inline-block;
+    margin-right: 0.25em;
+    padding: 0.1em 0.55em;
+    font-style: normal;
+    font-weight: 600;
+    font-size: 0.9em;
+    color: #1d4ed8;
+    background-color: #eff6ff;
+    border: 1px solid #dbeafe;
+    border-radius: 4px;
+  }
+
+  .paper__year {
+    font-weight: 500;
+    color: #4b5563;
+  }
+
+  .paper__links,
+  .archive__item-excerpt {
+    margin: 0.2em 0 0;
+    font-size: 0.86em;
+    line-height: 1.5;
+    color: #9ca3af;
+
+    a {
+      color: $link-color;
+      font-weight: 500;
+      text-decoration: none;
+
+      &:hover {
+        color: $link-color-hover;
+        text-decoration: underline;
+      }
+    }
+  }
+
+  .page__date {
+    margin: 0.1em 0 0.3em;
+    font-size: 0.85em;
+    color: #6b7280;
   }
 }
-
-.archive__item:hover {
-  .archive__item-teaser {
-    box-shadow: 0 0 10px rgba(#000, 0.25);
-  }
-
-  .archive__item-title {
-    text-decoration: underline;
-  }
-}
-
-
-/*
-   List view
-   ========================================================================== */
 
 .list__item {
+  padding: 1.05em 0;
+  border-bottom: 1px solid #f0f2f5;
+
+  &:last-child {
+    border-bottom: none;
+  }
+
   @include breakpoint($medium) {
     padding-right: $right-sidebar-width-narrow;
   }
@@ -158,6 +156,83 @@
 
   .page__meta {
     margin: 0 0 4px;
+  }
+
+  .archive__item {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.85em;
+
+    @include breakpoint($medium) {
+      flex-direction: row;
+      align-items: center;
+      gap: 1.35em;
+    }
+  }
+
+  .archive__item-teaser {
+    float: none;
+    width: 100%;
+    max-width: 340px;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    margin: 0;
+    padding: 6px;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+
+    @include breakpoint($medium) {
+      flex: 0 0 240px;
+      width: 240px;
+      max-width: none;
+      height: 142px;
+      aspect-ratio: auto;
+    }
+
+    > a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+      text-decoration: none;
+
+      &:hover img {
+        box-shadow: none;
+      }
+    }
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      border-radius: 4px;
+    }
+  }
+
+  .archive__item-body {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .archive__item:hover {
+    .archive__item-teaser {
+      transform: translateY(-1px);
+      border-color: #d1d5db;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+    }
+
+    .archive__item-title a {
+      color: $link-color;
+    }
   }
 }
 
