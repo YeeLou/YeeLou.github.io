@@ -174,15 +174,6 @@ async function initGallery() {
 
     $('recording').textContent = `${c.tag} · ${c.duration.toFixed(1)} s`;
     $('case-title').textContent = c.title;
-    $('interpretation').textContent = c.description;
-
-    const metrics = $('case-metrics');
-    metrics.replaceChildren(element('span', 'metric-key', c.specHeader));
-    for (const [k, v] of c.specs) {
-      const line = element('div', 'metric-line');
-      line.append(element('span', '', k), element('strong', '', v));
-      metrics.append(line);
-    }
 
     player.bind(c);
     if (autoplay) player.play();
