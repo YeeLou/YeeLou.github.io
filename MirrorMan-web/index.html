@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="MirrorMan closes the loop from monocular RGB video to real-time humanoid imitation via a differentiable world model, asymmetric pressure-guided contact & fine-motion optimization, and onboard IMU root feedback.">
+<title>MirrorMan: Closing the Loop from Monocular Video to Real-Time Humanoid Imitation</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23181A1F'/%3E%3Cpath d='M7 22V10l4.5 7 4.5-7v12M21 10v12m0-6h4' stroke='%239ED8D0' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<script src="gallery.js" type="module"></script>
+</head>
+<body>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="article" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h6M9 16h6"/></symbol>
+<symbol id="code-icon" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-14-2 18"/></symbol>
+<symbol id="video-icon" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path fill="currentColor" stroke="none" d="m10 9 6 3-6 3z"/></symbol>
+<symbol id="cite-icon" viewBox="0 0 24 24"><path d="M6 5H4v14h2m12-14h2v14h-2M9 15l3-6 3 6"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="m7 4 13 8-13 8z"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14m8-14v14"/></symbol>
+<symbol id="restart" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 0 5m0-11v6h6"/></symbol>
+<symbol id="repeat" viewBox="0 0 24 24"><path d="M3 11V9a3 3 0 0 1 3-3h13m-3-3 3 3-3 3m5 4v2a3 3 0 0 1-3 3H5m3-3-3 3 3 3"/></symbol>
+</defs></svg>
+<a href="#main" class="skip">Skip to content</a>
+<header class="topbar"><div class="wrap topline"><a href="#main" class="wordmark" aria-label="MirrorMan home"><span>Mirror</span>Man</a>
+<nav aria-label="Sections"><a href="#hero-video">Video</a><a href="#gallery">Gallery</a><a href="#method">Method</a><a href="#results">Results</a><a href="#bibtex">BibTeX</a></nav></div></header>
+
+<main id="main">
+<div class="wrap">
+<section class="hero" aria-labelledby="title">
+<h1 id="title"><span class="brand"><span>Mirror</span>Man:</span> <span class="subtitle">Closing the Loop from Monocular Video to<br class="wide-break"> <span class="compound">Real-Time</span> Humanoid Imitation</span></h1>
+<div class="authors">
+<a href="https://yeelou.github.io/">Yi Lu<sup>1,*</sup></a>
+<a href="https://bear-ty.github.io/bear_ty/">Tianyu Xiong<sup>1,*</sup></a>
+<a href="https://shenqiu.njucite.cn/">Qiu Shen<sup>1,2,†</sup></a>
+<a href="https://cite.nju.edu.cn/People/Faculty/20190621/i5054.html">Xun Cao<sup>1,2</sup></a>
+</div>
+<p class="affiliation"><sup>1</sup>School of Electronic Science and Engineering, Nanjing University, Nanjing 210023, China<br><sup>2</sup>Key Laboratory of Optoelectronic Devices and Systems with Extreme Performances of MOE, Nanjing University, China</p>
+<p class="author-notes"><sup>*</sup>Equal contribution &nbsp; <sup>†</sup>Corresponding author</p>
+<div class="links">
+<a class="btn" href="assets/MirrorMan_Paper.pdf" target="_blank" rel="noopener"><svg><use href="#article"/></svg>Paper</a>
+<a class="btn primary" href="https://github.com/YeeLou/MirrorMan" target="_blank" rel="noopener"><svg><use href="#code-icon"/></svg>Code</a>
+<a class="btn" href="#hero-video"><svg><use href="#video-icon"/></svg>Overview Video</a>
+<a class="btn" href="#bibtex"><svg><use href="#cite-icon"/></svg>BibTeX</a>
+</div>
+</section>
+
+<section id="hero-video" class="hero-video-section" aria-label="Overview video">
+<div class="video-frame">
+<video controls playsinline preload="metadata" poster="assets/hero_poster.jpg">
+<source src="assets/hero_video.mp4" type="video/mp4">
+Your browser does not support HTML5 video.
+</video>
+</div>
+<p class="video-caption"><b>Zero-shot real-robot &amp; in-the-wild monocular imitation.</b> Driven by a single 30&nbsp;fps RGB camera on a consumer RTX&nbsp;2060 Laptop GPU (1.90&nbsp;GB VRAM) at 0.26&nbsp;s lag, with zero foot-pressure sensors at deployment.</p>
+</section>
+
+<figure class="teaser"><a href="assets/figures/teaser.png" target="_blank" rel="noopener" aria-label="Open full-resolution teaser"><img src="assets/figures/teaser.png" alt="Comparison between traditional open-loop three-stage cascades and MirrorMan's end-to-end closed-loop optimization through a differentiable world model."></a>
+<figcaption><b>Closing the loop over video-driven humanoid imitation.</b> (a) Traditional pipelines decouple pose estimation, motion retargeting, and tracking under separate objectives, propagating open-loop errors that cap execution stability. (b) <b>MirrorMan</b> optimizes a unified video-to-action policy directly for the consistency between executed robot motion and the true human via analytic gradients through a differentiable world model.</figcaption></figure>
+
+<section id="abstract" class="section abstract"><h2>Abstract</h2>
+<p id="abstract-text">Monocular video-driven humanoid imitation typically chains human pose estimation, motion retargeting, and motion tracking. Because the first two stages optimize separate objectives open-loop and only the tracker observes robot execution, estimation and retargeting errors compound along the chain and cap physical stability, while multi-frame optimization over future video adds seconds of latency. We propose <strong>MirrorMan</strong>, an end-to-end framework that closes the loop over the entire video-to-action chain under one system-level objective—the consistency between executed robot motion and the true human—while demoting pose estimation and retargeting from hard targets to guiding priors. Specifically, a video encoder maps frozen visual motion features directly into the latent goal space of a pretrained motion controller and receives closed-loop analytic gradients through a learned differentiable world model alongside latent prior distillation. To resolve monocular foot–ground ambiguity and subtle upper-body attenuation without deployment tactile sensors, we introduce asymmetric pressure-guided contact and fine-motion optimization during training using synchronized plantar pressure carpets and torso-relative upper-limb supervision. Adapted to causal streams, frame drops, control delays, and onboard IMU heading and root-displacement feedback, MirrorMan reduces falls by 2.4–12× over two-stage cascades, surpasses pure prior distillation and general-purpose offline cascades while running causally at 30&nbsp;frames/s (0.26&nbsp;s lag), and deploys zero-shot on a Unitree G1 using a single RGB camera and a consumer laptop GPU.</p>
+<div class="metrics">
+<div><strong>2.4–12×</strong><span>Fewer falls than two-stage cascades<br><small>39–84% fewer even vs. Ground Truth + IK</small></span></div>
+<div><strong>30 <small>fps</small> · 0.26 <small>s</small></strong><span>Real-time causal streaming<br><small>1.90 GB VRAM on RTX 2060 Laptop GPU</small></span></div>
+<div><strong>−53.4%</strong><span>10-min trajectory drift (0.90 m)<br><small>Zero foot sensors · Onboard IMU root</small></span></div>
+</div></section>
+</div>
+
+<section id="gallery" class="gallery-section"><div class="wrap">
+<h2>Execution gallery</h2>
+<p class="intro">Explore zero-shot Unitree G1 hardware deployments, synchronized 2D plantar pressure sequences, and in-the-wild monocular video executions.</p>
+<div class="gallery-picker">
+<div class="group-tabs" id="groups" aria-label="Case collection"></div>
+<div id="cases" class="case-picker" aria-label="Select a recording"></div>
+</div>
+<article class="viewer" aria-labelledby="case-title">
+<div class="case-heading">
+<div><div id="recording" class="recording"></div><h3 id="case-title">Bilateral Airborne Jump &amp; 360° Jump-Spins</h3><p id="interpretation"></p></div>
+<div class="case-metrics" id="case-metrics"></div>
+</div>
+<div class="stage" id="stage"></div>
+<div class="controls" aria-label="Playback controls">
+<button id="play-btn" class="play-btn" type="button" aria-label="Play video"><svg><use href="#play"/></svg><span>Play</span></button>
+<button id="reset" class="icon-btn" type="button" aria-label="Replay from start" title="Replay from start"><svg><use href="#restart"/></svg></button>
+<label class="timeline"><span class="sr-only">Playback position</span><input type="range" id="seek" min="0" max="1" step=".001" value="0"></label>
+<output id="clock">0.00 / 10.70 s</output>
+<label class="rate"><span class="sr-only">Playback speed</span><select id="rate"><option value="1">1.0×</option><option value=".5">0.5×</option></select></label>
+<button id="loop" class="loop" type="button" aria-pressed="true" title="Toggle looping"><svg><use href="#repeat"/></svg>Loop</button>
+</div>
+<p role="status" id="media-status"></p>
+</article>
+<noscript>Enable JavaScript for interactive video playback.</noscript>
+</div></section>
+
+<div class="wrap">
+<section id="method" class="section"><h2>Method overview</h2>
+<figure class="paperfig"><a href="assets/figures/framework.png" target="_blank" rel="noopener" aria-label="Open full-resolution framework figure"><img loading="lazy" src="assets/figures/framework.png" alt="MirrorMan four-stage architecture: Stage I motion controller & world model, Stage II closed-loop video interface, Stage III pressure-guided contact, fine upper-limb refinement & real-time IMU adaptation, and Stage IV zero-shot Unitree G1 deployment."></a></figure>
+<div class="method-cards four-col">
+<div><h3>1. Controller &amp; World Model</h3><p>Stage&nbsp;I pretrains a factorized motion controller (<i>E<sub>m</sub>, E<sub>p</sub>, D</i>) and differentiable world model <i>W</i> via imagined rollouts on robot motion data.</p></div>
+<div><h3>2. Closed-Loop Video Interface</h3><p>Stage&nbsp;II freezes <i>E<sub>p</sub></i> and <i>D</i>, training video encoder <i>E<sub>v</sub></i> end-to-end with analytic gradients through <i>D</i> and <i>W</i> alongside latent prior distillation.</p></div>
+<div><h3>3. Pressure Contact &amp; Fine Arm</h3><p>Train-only plantar pressure carpets supervise swing clearance and load-weighted slip lock, while torso-relative supervision refines fine elbow, hand, and wrist gestures.</p></div>
+<div><h3>4. Causal &amp; IMU Root Loop</h3><p>Adapted to causal streams, frame drops, and 0–2 frame delays, an onboard causal IMU network closes horizontal root displacement at 50&nbsp;Hz without external tracking.</p></div>
+</div></section>
+
+<section id="results" class="section"><h2>Real-robot &amp; quantitative highlights</h2>
+<figure class="paperfig"><a href="assets/figures/real_robot.png" target="_blank" rel="noopener" aria-label="Open full-resolution real-robot figure"><img loading="lazy" src="assets/figures/real_robot.png" alt="Zero-shot real-robot deployment snapshots on Unitree G1 across airborne jump, high side kick, high knee, bow stance, split lunge, asymmetric crouch, full squat, and 90-degree turn."></a>
+<figcaption class="center-cap"><b>Zero-shot deployment on Unitree G1.</b> One static 30&nbsp;fps Azure Kinect RGB camera on an RTX&nbsp;2060 Laptop GPU drives 50&nbsp;Hz whole-body imitation across unseen demonstrators with no tactile sensors.</figcaption></figure>
+
+<div class="table-grid">
+<div class="table-card">
+<h3>Comparison with Two-Stage Cascades</h3>
+<p class="table-note">Evaluated across 718 real MotionPRO segments and 2,565 synthetic BEDLAM segments on Unitree G1 in MuJoCo.</p>
+<div class="table-scroll">
+<table>
+<thead>
+<tr><th>Method</th><th>Latency</th><th>MotionPRO<br><small>Fail↓ / mm↓ / Disp.↓</small></th><th>BEDLAM<br><small>Fail↓ / mm↓ / Disp.↓</small></th></tr>
+</thead>
+<tbody>
+<tr class="group-row"><td colspan="4">Oracle references (unranked)</td></tr>
+<tr><td>Ground Truth + IK (Stage-I)</td><td>–</td><td>7 / 22.3 / 130</td><td>56 / 33.5 / 247</td></tr>
+<tr><td>Ground Truth + IK (SONIC)</td><td>–</td><td>21 / 26.0 / 149</td><td>191 / 34.0 / 547</td></tr>
+<tr class="group-row"><td colspan="4">Representative two-stage cascades</td></tr>
+<tr><td>TRAM + GMR (Stage-I / SONIC)</td><td>offline</td><td>33–56 / 40.5–46.3 / 585</td><td>383–406 / 59.4–71.3 / 710</td></tr>
+<tr><td>TRAM + NMR (Stage-I / SONIC)</td><td>≥4 s</td><td>31–34 / 40.8–42.6 / 186</td><td>148–198 / 65.5–66.2 / 362</td></tr>
+<tr><td>BeyondRetarget* (Stage-I)</td><td>0.56–0.87 s</td><td>6 / <b>31.5</b> / 178</td><td>231 / 63.3 / 440</td></tr>
+<tr><td>BeyondRetarget* (SONIC)</td><td>0.56–0.87 s</td><td>17 / 33.7 / 204</td><td>365 / 60.1 / 581</td></tr>
+<tr><td>GVHMR† + GMR (Stage-I)</td><td>1.4–2.2 s</td><td><b>4</b> / 42.3 / 183</td><td>112 / 66.5 / 235</td></tr>
+<tr><td>GVHMR† + NMR (Stage-I)</td><td>&gt;4 s</td><td>42 / 44.7 / 130</td><td>81 / 58.1 / <b>165</b></td></tr>
+<tr class="group-row"><td colspan="4">End-to-end closed-loop (ours)</td></tr>
+<tr class="ours-row"><td><b>MirrorMan (BEDLAM only)</b></td><td><b>0.26 s</b></td><td>19 / 39.6 / 207</td><td><b>31</b> / <b>42.7</b> / 184</td></tr>
+<tr class="ours-row"><td><b>MirrorMan (BEDLAM + MotionPRO)</b></td><td><b>0.26 s</b></td><td>13 / 32.0 / <b>107</b></td><td>34 / 43.2 / 170</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<div class="table-card">
+<h3>Stage-III Refinement &amp; Real-Time Profile</h3>
+<p class="table-note">Continuous ~10&nbsp;min MotionPRO whole-clip metrics and deployed streaming latency.</p>
+<div class="table-scroll">
+<table>
+<thead>
+<tr><th>Stage-III Variant</th><th>MPJPE↓</th><th>Wrist↑</th><th>Swing F1↑</th><th>10-min Disp.↓</th></tr>
+</thead>
+<tbody>
+<tr><td>w/o contact, fine &amp; flight opt.</td><td>31.4 mm</td><td>0.630</td><td>0.508</td><td>0.95 m (0.62× jump)</td></tr>
+<tr><td>w/o contact &amp; fine upper-body</td><td>31.4 mm</td><td>0.627</td><td>0.511</td><td>1.93 m (0.89× jump)</td></tr>
+<tr><td>w/o fine upper-body opt.</td><td>32.0 mm</td><td>0.652</td><td><b>0.545</b></td><td>1.19 m</td></tr>
+<tr><td>w/o pressure contact opt.</td><td>29.4 mm</td><td>0.724</td><td>0.489</td><td>1.39 m</td></tr>
+<tr><td>w/o onboard root feedback</td><td>29.5 mm</td><td>0.722</td><td>0.541</td><td>1.13 m</td></tr>
+<tr class="ours-row"><td><b>MirrorMan (full)</b></td><td><b>29.3 mm</b></td><td><b>0.732</b></td><td>0.538</td><td><b>0.90 m (0.91× jump)</b></td></tr>
+</tbody>
+</table>
+</div>
+<div class="hw-badges">
+<div><strong>29.3 ms</strong><span>Capture → Policy (med.)<br><small>RTX 2060 Laptop · Full TensorRT</small></span></div>
+<div><strong>1.90 GB</strong><span>Vision GPU VRAM<br><small>97% on-time @ 30 fps</small></span></div>
+<div><strong>3.6 ms</strong><span>50 Hz Policy CPU Step<br><small>+0.9 ms causal IMU net</small></span></div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="bibtex" class="section"><h2>BibTeX</h2>
+<pre><code>@article{lu2026mirrorman,
+  title={MirrorMan: Closing the Loop from Monocular Video to Real-Time Humanoid Imitation},
+  author={Yi Lu and Tianyu Xiong and Qiu Shen and Xun Cao},
+  journal={IEEE Robotics and Automation Letters},
+  year={2026}
+}</code></pre>
+</section>
+</div>
+</main>
+<footer><div class="wrap"><span class="wordmark"><span>Mirror</span>Man</span><span>Nanjing University</span><a href="#main">Back to top ↑</a></div></footer>
+</body></html>

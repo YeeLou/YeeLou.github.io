@@ -1,0 +1,338 @@
+[
+  {
+    "slug": "real-jump-spin",
+    "group": "Zero-Shot Real Robot (Unitree G1)",
+    "short": "Jump & 360° Spins",
+    "tag": "Unitree G1 Hardware",
+    "duration": 10.25,
+    "title": "Bilateral Airborne Jump & Consecutive 360° Jump-Spins",
+    "description": "Zero-shot real-time imitation of an unseen demonstrator performing a high bilateral jump followed by two consecutive 360° airborne jump-spins from a single static RGB camera.",
+    "specHeader": "Deployment Setup",
+    "specs": [
+      [
+        "Vision Input",
+        "1× RGB @ 30 fps"
+      ],
+      [
+        "End-to-End Lag",
+        "0.26 s"
+      ],
+      [
+        "Foot Sensors",
+        "None"
+      ]
+    ]
+  },
+  {
+    "slug": "real-dance",
+    "group": "Zero-Shot Real Robot (Unitree G1)",
+    "short": "Expressive Dance",
+    "tag": "Unitree G1 Hardware",
+    "duration": 16.85,
+    "title": "Continuous Expressive Dance Choreography & 360° Turn",
+    "description": "Torso-relative fine upper-limb supervision preserves fluid arm waves, synchronized bow-bounces, overhead reaches, and a full 360° dance turn without global root drift.",
+    "specHeader": "Deployment Setup",
+    "specs": [
+      [
+        "Control Rate",
+        "50 Hz CPU"
+      ],
+      [
+        "Vision GPU",
+        "RTX 2060 Laptop"
+      ],
+      [
+        "Foot Sensors",
+        "None"
+      ]
+    ]
+  },
+  {
+    "slug": "real-single-leg",
+    "group": "Zero-Shot Real Robot (Unitree G1)",
+    "short": "Single-Leg Balance",
+    "tag": "Unitree G1 Hardware",
+    "duration": 6.85,
+    "title": "Extended Single-Leg Balance & Lateral Torso Tilt",
+    "description": "Asymmetric plantar pressure supervision transfers stable single-foot stance support and controlled lateral center-of-mass tilt to sensorless monocular deployment.",
+    "specHeader": "Deployment Setup",
+    "specs": [
+      [
+        "Support Mode",
+        "Single-Foot"
+      ],
+      [
+        "End-to-End Lag",
+        "0.26 s"
+      ],
+      [
+        "Foot Sensors",
+        "None"
+      ]
+    ]
+  },
+  {
+    "slug": "real-pushups",
+    "group": "Zero-Shot Real Robot (Unitree G1)",
+    "short": "Prone Push-Ups",
+    "tag": "Unitree G1 Hardware",
+    "duration": 9.15,
+    "title": "Stand-to-Prone Transition & Whole-Body Floor Push-Ups",
+    "description": "Unified single policy transitions smoothly from upright standing into prone floor support and executes repeated push-ups driven solely by monocular RGB features.",
+    "specHeader": "Deployment Setup",
+    "specs": [
+      [
+        "Contact Regime",
+        "Multi-Contact"
+      ],
+      [
+        "Control Rate",
+        "50 Hz CPU"
+      ],
+      [
+        "Foot Sensors",
+        "None"
+      ]
+    ]
+  },
+  {
+    "slug": "real-getup",
+    "group": "Zero-Shot Real Robot (Unitree G1)",
+    "short": "Floor Turn & Stand-Up",
+    "tag": "Unitree G1 Hardware",
+    "duration": 5.85,
+    "title": "Quadruped Floor Turn & Kneeling Stand-Up Recovery",
+    "description": "Closed-loop world-model training enables coordinated quadruped turning on the floor followed by a balanced kneeling-to-standing recovery on physical hardware.",
+    "specHeader": "Deployment Setup",
+    "specs": [
+      [
+        "Contact Regime",
+        "Floor → Upright"
+      ],
+      [
+        "IMU Feedback",
+        "Heading + Root"
+      ],
+      [
+        "Foot Sensors",
+        "None"
+      ]
+    ]
+  },
+  {
+    "slug": "real-running",
+    "group": "Zero-Shot Real Robot (Unitree G1)",
+    "short": "High-Knee Running",
+    "tag": "Unitree G1 Hardware",
+    "duration": 11.65,
+    "title": "High-Knee Running & Multi-Direction Heading Turns",
+    "description": "Pressure-guided swing clearance and onboard causal IMU heading/root feedback sustain rapid alternating high-knee stepping and multi-direction turns without yaw drift.",
+    "specHeader": "Deployment Setup",
+    "specs": [
+      [
+        "Gait Phase",
+        "Rapid Stepping"
+      ],
+      [
+        "IMU Feedback",
+        "50 Hz Causal"
+      ],
+      [
+        "Foot Sensors",
+        "None"
+      ]
+    ]
+  },
+  {
+    "slug": "real-lunge-bow",
+    "group": "Zero-Shot Real Robot (Unitree G1)",
+    "short": "Deep Lunge & Bow",
+    "tag": "Unitree G1 Hardware",
+    "duration": 7.65,
+    "title": "Deep Split Lunge, Asymmetric Crouch & Martial-Arts Bow Stance",
+    "description": "Low center-of-mass stances across two unseen demonstrators with differing body proportions, tracked zero-shot from a tripod-mounted Azure Kinect RGB stream.",
+    "specHeader": "Deployment Setup",
+    "specs": [
+      [
+        "Demonstrators",
+        "Unseen"
+      ],
+      [
+        "VRAM Usage",
+        "1.90 GB"
+      ],
+      [
+        "Foot Sensors",
+        "None"
+      ]
+    ]
+  },
+  {
+    "slug": "real-bend-squat",
+    "group": "Zero-Shot Real Robot (Unitree G1)",
+    "short": "Waist Bend & Squat",
+    "tag": "Unitree G1 Hardware",
+    "duration": 10.0,
+    "title": "Multi-Skill Wall: Jumping Jacks, Side Kicks, Toe Touch & Full Squat",
+    "description": "One frozen-decoder closed-loop policy generalizes zero-shot across lateral jumping jacks, consecutive side kicks, deep forward waist bends, and full squats.",
+    "specHeader": "Deployment Setup",
+    "specs": [
+      [
+        "Policy Weights",
+        "Single Unified"
+      ],
+      [
+        "End-to-End Lag",
+        "0.26 s"
+      ],
+      [
+        "Foot Sensors",
+        "None"
+      ]
+    ]
+  },
+  {
+    "slug": "pressure-high-kick",
+    "group": "Plantar Pressure & Dynamic Flight",
+    "short": "Plantar · High Kick",
+    "tag": "Synchronized 30 Hz Pressure",
+    "duration": 4.0,
+    "title": "Asymmetric Plantar Pressure Supervision · High Kick Balance",
+    "description": "During training, synchronized 30 Hz 2D plantar pressure carpets supervise swing-foot clearance and load-weighted stance slip lock via the world model and privileged critic.",
+    "specHeader": "Stage-III Contact Gain",
+    "specs": [
+      [
+        "Swing Phase F1",
+        "0.489 → 0.538"
+      ],
+      [
+        "Stance Slip",
+        "2.85 → 2.48 cm/s"
+      ],
+      [
+        "Deploy Sensors",
+        "0 (Train-Only)"
+      ]
+    ]
+  },
+  {
+    "slug": "pressure-bounce-hop",
+    "group": "Plantar Pressure & Dynamic Flight",
+    "short": "Plantar · Bounce Hops",
+    "tag": "Synchronized 30 Hz Pressure",
+    "duration": 4.0,
+    "title": "Asymmetric Plantar Pressure Supervision · Bilateral Bounce Hops",
+    "description": "Live plantar load waveforms separate double-support stance from bilateral airborne phases, exempting take-off and landing transitions while suppressing cumulative drift.",
+    "specHeader": "Long-Horizon Drift",
+    "specs": [
+      [
+        "10-min Clip Drift",
+        "1.93 → 0.90 m"
+      ],
+      [
+        "Whole-Clip MPJPE",
+        "29.3 mm"
+      ],
+      [
+        "Deploy Sensors",
+        "0 (Train-Only)"
+      ]
+    ]
+  },
+  {
+    "slug": "sim-agility-wall",
+    "group": "Plantar Pressure & Dynamic Flight",
+    "short": "Flight, Spins & Boxing",
+    "tag": "MuJoCo 50 Hz Physics",
+    "duration": 6.9,
+    "title": "360° Airborne Jump-Spin, High Leap, Rapid Boxing & Triple Spin",
+    "description": "Flight-adaptive distillation lifts median jump height ratio from 0.62 to 0.91 (68% bilateral flight), while frozen-decoder fine arm reward raises wrist gain to 0.732.",
+    "specHeader": "Closed-Loop Benchmark",
+    "specs": [
+      [
+        "Jump Rise Ratio",
+        "0.91× Human"
+      ],
+      [
+        "Wrist Gain",
+        "0.732"
+      ],
+      [
+        "BEDLAM Fall Reduction",
+        "2.4–12×"
+      ]
+    ]
+  },
+  {
+    "slug": "wild-sports",
+    "group": "In-the-Wild Monocular Videos",
+    "short": "Ballet & Racket Sports",
+    "tag": "Unseen Internet RGB",
+    "duration": 4.55,
+    "title": "Classical Ballet Pirouette, Broadcast Tennis & Badminton Footwork",
+    "description": "Zero-shot physical execution on unseen internet sports and dance videos featuring fast turns, broadcast camera cuts, and rapid split-step lunges.",
+    "specHeader": "Causal Streaming",
+    "specs": [
+      [
+        "Input Modality",
+        "Single RGB"
+      ],
+      [
+        "Future Frames",
+        "0 (Causal)"
+      ],
+      [
+        "Physics Sim",
+        "50 Hz MuJoCo"
+      ]
+    ]
+  },
+  {
+    "slug": "wild-street",
+    "group": "In-the-Wild Monocular Videos",
+    "short": "Hip-Hop & Sleeve Dance",
+    "tag": "Unseen Internet RGB",
+    "duration": 4.55,
+    "title": "Street Hip-Hop, Basketball Dance & Flowing-Sleeve Choreography",
+    "description": "End-to-end latent goal inference remains physically balanced under loose flowing sleeves, self-occlusion, and high-tempo upper-body articulation.",
+    "specHeader": "Causal Streaming",
+    "specs": [
+      [
+        "Input Modality",
+        "Single RGB"
+      ],
+      [
+        "Future Frames",
+        "0 (Causal)"
+      ],
+      [
+        "Physics Sim",
+        "50 Hz MuJoCo"
+      ]
+    ]
+  },
+  {
+    "slug": "wild-outdoor",
+    "group": "In-the-Wild Monocular Videos",
+    "short": "Outdoor & Stage Dance",
+    "tag": "Unseen Internet RGB",
+    "duration": 4.55,
+    "title": "Golden-Hour Sunset, Outdoor Shuffle & Stage Choreography",
+    "description": "Robust whole-body imitation across outdoor backlighting, deep shuffle squats, and wide-range stage lighting without per-video retargeting or optimization.",
+    "specHeader": "Causal Streaming",
+    "specs": [
+      [
+        "Input Modality",
+        "Single RGB"
+      ],
+      [
+        "Future Frames",
+        "0 (Causal)"
+      ],
+      [
+        "Physics Sim",
+        "50 Hz MuJoCo"
+      ]
+    ]
+  }
+]
