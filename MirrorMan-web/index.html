@@ -93,7 +93,7 @@ Your browser does not support HTML5 video.
 <div><h3>1. Controller &amp; World Model</h3><p>Pretrain factorized controller (<i>E<sub>m</sub>, E<sub>p</sub>, D</i>) and differentiable world model <i>W</i> on robot motion data.</p></div>
 <div><h3>2. Motion-Token Interface</h3><p>Map frozen visual features to a motion token <i>z<sub>v</sub></i> via closed-loop gradients through <i>D</i> and <i>W</i> plus prior distillation.</p></div>
 <div><h3>3. Contact &amp; Fine Upper-Limb</h3><p>Supervise foot clearance, stance slip, and torso-relative arm articulation asymmetrically during training.</p></div>
-<div><h3>4. Causal &amp; IMU Root Loop</h3><p>Adapt to causal streams, frame drops, and 0–2 frame delays with 50&nbsp;Hz onboard IMU heading and root feedback.</p></div>
+<div><h3>4. Causal &amp; IMU Root</h3><p>Adapt to causal drops and 0–2f delays while feeding 50&nbsp;Hz IMU yaw and root error into <i>E<sub>v</sub></i>.</p></div>
 </div></section>
 
 <section id="hardware" class="section hardware-section"><h2>Real-robot deployment hardware</h2>
