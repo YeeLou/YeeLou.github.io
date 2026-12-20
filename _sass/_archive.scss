@@ -172,6 +172,8 @@
   }
 
   .archive__item-teaser {
+    position: relative;
+    z-index: 1;
     float: none;
     width: 100%;
     max-width: 340px;
@@ -186,7 +188,11 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    transform-origin: center center;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                border-color 0.22s ease,
+                z-index 0.28s linear;
 
     @include breakpoint($medium) {
       flex: 0 0 240px;
@@ -194,6 +200,11 @@
       max-width: none;
       height: 142px;
       aspect-ratio: auto;
+      transform-origin: left center;
+    }
+
+    @include breakpoint($large) {
+      transform-origin: 12% 50%;
     }
 
     > a {
@@ -225,13 +236,53 @@
 
   .archive__item:hover {
     .archive__item-teaser {
-      transform: translateY(-1px);
       border-color: #d1d5db;
-      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
     }
 
     .archive__item-title a {
       color: $link-color;
+    }
+  }
+
+  @media (any-hover: hover) {
+    .archive__item .archive__item-teaser:hover,
+    .archive__item .archive__item-teaser:focus-within {
+      z-index: 18;
+      transform: scale(1.08);
+      border-color: #cbd5e1;
+      box-shadow: 0 14px 34px rgba(15, 23, 42, 0.16),
+                  0 4px 10px rgba(15, 23, 42, 0.08);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.22s ease,
+                  z-index 0s;
+    }
+  }
+
+  @include breakpoint($medium) {
+    @media (any-hover: hover) {
+      .archive__item .archive__item-teaser:hover,
+      .archive__item .archive__item-teaser:focus-within {
+        transform: scale(1.65);
+      }
+    }
+  }
+
+  @include breakpoint($large) {
+    @media (any-hover: hover) {
+      .archive__item .archive__item-teaser:hover,
+      .archive__item .archive__item-teaser:focus-within {
+        transform: scale(1.75);
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .archive__item .archive__item-teaser,
+    .archive__item .archive__item-teaser:hover,
+    .archive__item .archive__item-teaser:focus-within {
+      transition: none;
     }
   }
 }
