@@ -23,6 +23,57 @@ I'm a Ph.D. student of [Computational Imaging Technology & Engineering Lab](http
   <div class="list__item">
     <article class="archive__item" itemscope itemtype="http://schema.org/CreativeWork">
       <div class="archive__item-teaser">
+        <a href="https://yeelou.github.io/MirrorMan-web/" target="_blank" rel="noopener">
+          <img src="{{ base_path }}/images/lu2026mirrorman.jpg" alt="MirrorMan Teaser">
+        </a>
+      </div>
+      <div class="archive__item-body">
+        <h2 class="archive__item-title" itemprop="headline">
+          <a href="https://yeelou.github.io/MirrorMan-web/" target="_blank" rel="noopener">MirrorMan: Closing the Loop from Monocular Video to Real-Time Humanoid Imitation</a>
+        </h2>
+        <p class="page__author"><strong>Yi Lu</strong>*, Tianyu Xiong*, Qiu Shen†, Xun Cao.</p>
+        <p class="paper__links"><a href="https://yeelou.github.io/MirrorMan-web/" target="_blank" rel="noopener">Project Page</a> / <a href="https://github.com/YeeLou/MirrorMan" target="_blank" rel="noopener">Code</a></p>
+      </div>
+    </article>
+  </div>
+
+  <div class="list__item">
+    <article class="archive__item" itemscope itemtype="http://schema.org/CreativeWork">
+      <div class="archive__item-teaser">
+        <a href="https://bear-ty.github.io/MooM_web/" target="_blank" rel="noopener">
+          <img src="{{ base_path }}/images/xiong2026moom.jpg" alt="MooM Teaser">
+        </a>
+      </div>
+      <div class="archive__item-body">
+        <h2 class="archive__item-title" itemprop="headline">
+          <a href="https://bear-ty.github.io/MooM_web/" target="_blank" rel="noopener">MooM: A Unified Multimodal Motion Engine for Heterogeneous Humanoids</a>
+        </h2>
+        <p class="page__author">Tianyu Xiong, <strong>Yi Lu</strong>, Qiu Shen†, Xun Cao.</p>
+        <p class="paper__links"><a href="https://arxiv.org/abs/2612.26521" class="paper-url" target="_blank" rel="noopener">Paper</a> / <a href="https://bear-ty.github.io/MooM_web/" target="_blank" rel="noopener">Project Page</a> / <a href="https://github.com/bear-ty/MooM" target="_blank" rel="noopener">Code</a></p>
+      </div>
+    </article>
+  </div>
+
+  <div class="list__item">
+    <article class="archive__item" itemscope itemtype="http://schema.org/CreativeWork">
+      <div class="archive__item-teaser">
+        <a href="https://bear-ty.github.io/Trackback_web/" target="_blank" rel="noopener">
+          <img src="{{ base_path }}/images/xiong2026trackback.jpg" alt="TrackBack Teaser">
+        </a>
+      </div>
+      <div class="archive__item-body">
+        <h2 class="archive__item-title" itemprop="headline">
+          <a href="https://bear-ty.github.io/Trackback_web/" target="_blank" rel="noopener">TrackBack: Improving Humanoid Motion Executability via Closed-Loop Execution Feedback</a>
+        </h2>
+        <p class="page__author">Tianyu Xiong*, <strong>Yi Lu</strong>*, Qingrui Zhao, Xiao-Xiao Long, Qiu Shen†, Xun Cao.</p>
+        <p class="paper__links"><a href="https://arxiv.org/abs/2612.16392" class="paper-url" target="_blank" rel="noopener">Paper</a> / <a href="https://bear-ty.github.io/Trackback_web/" target="_blank" rel="noopener">Project Page</a> / <a href="https://github.com/bear-ty/Trackback" target="_blank" rel="noopener">Code</a></p>
+      </div>
+    </article>
+  </div>
+
+  <div class="list__item">
+    <article class="archive__item" itemscope itemtype="http://schema.org/CreativeWork">
+      <div class="archive__item-teaser">
         <a href="https://jtthhhh.github.io/Emog-web/" target="_blank" rel="noopener">
           <img src="{{ base_path }}/images/lu2026emog.jpg" alt="EMoG Teaser">
         </a>
