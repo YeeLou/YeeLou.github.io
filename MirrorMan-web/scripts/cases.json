@@ -1,19 +1,19 @@
 [
   {
-    "slug": "real-jump-spin",
-    "group": "Real-Robot (Unitree G1)",
-    "short": "Jump & 360° Spins",
-    "tag": "Unitree G1 Hardware",
-    "duration": 10.25,
-    "title": "Bilateral Airborne Jump & Consecutive 360° Jump-Spins"
-  },
-  {
     "slug": "real-dance",
     "group": "Real-Robot (Unitree G1)",
     "short": "Expressive Dance",
     "tag": "Unitree G1 Hardware",
     "duration": 16.85,
     "title": "Continuous Dance Choreography & 360° Turn"
+  },
+  {
+    "slug": "real-jump-spin",
+    "group": "Real-Robot (Unitree G1)",
+    "short": "Jump & 360° Spins",
+    "tag": "Unitree G1 Hardware",
+    "duration": 10.25,
+    "title": "Bilateral Airborne Jump & Consecutive 360° Jump-Spins"
   },
   {
     "slug": "real-single-leg",
