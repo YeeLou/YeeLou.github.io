@@ -32,7 +32,7 @@ I'm a Ph.D. student of [Computational Imaging Technology & Engineering Lab](http
           <a href="https://yeelou.github.io/MirrorMan-web/" target="_blank" rel="noopener">MirrorMan: Closing the Loop from Monocular Video to Real-Time Humanoid Imitation</a>
         </h2>
         <p class="page__author"><strong>Yi Lu</strong>*, Tianyu Xiong*, Qiu Shen†, Xun Cao.</p>
-        <p class="paper__links"><a href="https://yeelou.github.io/MirrorMan-web/" target="_blank" rel="noopener">Project Page</a> / <a href="https://github.com/YeeLou/MirrorMan" target="_blank" rel="noopener">Code</a></p>
+        <p class="paper__links"><a href="https://arxiv.org/abs/2612.34555" class="paper-url" target="_blank" rel="noopener">arXiv</a> / <a href="https://yeelou.github.io/MirrorMan-web/" target="_blank" rel="noopener">Project Page</a> / <a href="https://github.com/YeeLou/MirrorMan" target="_blank" rel="noopener">Code</a></p>
       </div>
     </article>
   </div>
