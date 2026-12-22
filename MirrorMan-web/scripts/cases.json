@@ -64,6 +64,46 @@
     "title": "Jumping Jacks, Side Kicks, Waist Bend & Deep Squat"
   },
   {
+    "slug": "pressure-high-kick",
+    "group": "Plantar-Pressure Guidance",
+    "short": "High-Kick Balance",
+    "tag": "2D Plantar Carpet + 50 Hz Physics",
+    "duration": 9.2,
+    "title": "Single-Leg High-Kick Balance · Stance Slip Lock & Swing Clearance"
+  },
+  {
+    "slug": "pressure-bounce-hop",
+    "group": "Plantar-Pressure Guidance",
+    "short": "Airborne Bounce Hops",
+    "tag": "2D Plantar Carpet + 50 Hz Physics",
+    "duration": 7.0,
+    "title": "Bilateral Bounce Hops · Double-Support to Airborne Flight Transitions"
+  },
+  {
+    "slug": "pressure-crouch-kick",
+    "group": "Plantar-Pressure Guidance",
+    "short": "Cross Kick & Crouch",
+    "tag": "2D Plantar Carpet + 50 Hz Physics",
+    "duration": 8.2,
+    "title": "Cross-Body Single-Leg Kick & Deep Crouch Load Transfer"
+  },
+  {
+    "slug": "pressure-triple-spin",
+    "group": "Plantar-Pressure Guidance",
+    "short": "Multi-Turn Pivot Spin",
+    "tag": "2D Plantar Carpet + 50 Hz Physics",
+    "duration": 8.4,
+    "title": "Continuous Triple Spin · Rapid Left/Right Pivot-Foot Transitions"
+  },
+  {
+    "slug": "pressure-lateral-shift",
+    "group": "Plantar-Pressure Guidance",
+    "short": "Lateral Load Shift",
+    "tag": "2D Plantar Carpet + 50 Hz Physics",
+    "duration": 8.6,
+    "title": "Rhythmic Lateral Lunges · Continuous Foot-Load Redistribution"
+  },
+  {
     "slug": "sim-jump-spin360",
     "group": "Physics Simulation",
     "short": "360° Jump-Spin",
@@ -102,22 +142,6 @@
     "tag": "50 Hz MuJoCo Physics",
     "duration": 8.4,
     "title": "Continuous Multi-Turn Triple Spin"
-  },
-  {
-    "slug": "pressure-high-kick",
-    "group": "Physics Simulation",
-    "short": "Plantar · High Kick",
-    "tag": "2D Pressure + Physics Sim",
-    "duration": 4.0,
-    "title": "Plantar Pressure Supervision · High Kick Balance"
-  },
-  {
-    "slug": "pressure-bounce-hop",
-    "group": "Physics Simulation",
-    "short": "Plantar · Bounce Hops",
-    "tag": "2D Pressure + Physics Sim",
-    "duration": 4.0,
-    "title": "Plantar Pressure Supervision · Bilateral Bounce Hops"
   },
   {
     "slug": "sim-agility-wall",
